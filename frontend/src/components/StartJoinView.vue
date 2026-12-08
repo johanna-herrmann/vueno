@@ -53,7 +53,7 @@
                   <p></p>
                   <div class="ruler"></div>
                   <p>
-                      <a href="/manual.pdf" target="_blank"><span class="fas fa-file-pdf"></span> {{ t('Bedienungs- und Spielanleitung') }}</a>
+                      <a href="/manual.html" target="_blank"><span class="fas fa-book-open"></span> {{ t('Spielanleitung') }}</a>
                   </p>
               </div>
 </template>

@@ -60,7 +60,7 @@ const translations: Record<string, string> = {
   'Die maximale Spieleranzahl (8) wurde erreicht. Es können leider keine weiteren Spieler teilnehmen.': 'The maximum number of players (8) has been reached. Unfortunately, no more players can join.',
   'Das Spiel wurde bereits gestartet.': 'The game has already started.',
   'Eigenes Spiel starten': 'Start your own game',
-  'Bedienungs- und Spielanleitung': 'Game instructions (German)',
+  'Spielanleitung': 'Game guide',
   'Wie möchtest du wechseln?': 'How would you like to switch?',
   'QR-Code anzeigen / Adresse kopieren': 'Show QR code / copy link',
   'Scanne den QR-Code oder kopiere die Adresse, um den Wechsel durchzuführen.': 'Scan the QR code or copy the link to switch devices.',

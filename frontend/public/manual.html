@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="theme-color" content="#696264">
+  <title>vueno – Spielanleitung / Game guide</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #242328;
+      background: #f2f1f0;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --brand: #696264;
+      --blue: #a7d8ff;
+      --green: #07810a;
+      --line: #dedbdd;
+      --card: #fff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: #143fb8; }
+    .topbar {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 58px;
+      padding: .5rem max(1rem, calc((100vw - 1100px) / 2));
+      color: #fff;
+      background: var(--brand);
+      box-shadow: 0 2px 10px #0002;
+    }
+    .brand { display: inline-flex; align-items: center; gap: .75rem; color: inherit; text-decoration: none; font-weight: 700; }
+    .brand img { display: block; width: 116px; max-height: 30px; object-fit: contain; }
+    .top-actions { display: flex; align-items: center; gap: .55rem; }
+    .home-link, .language-tab {
+      min-height: 36px;
+      padding: .4rem .8rem;
+      border: 0;
+      border-radius: .65rem;
+      color: #17171b;
+      background: var(--blue);
+      font: inherit;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .language-tabs { display: flex; gap: .2rem; padding: .2rem; border-radius: .8rem; background: #514c4e; }
+    .language-tab { min-height: 31px; padding: .28rem .7rem; background: transparent; color: #fff; }
+    .language-tab[aria-selected="true"] { color: #1d2025; background: var(--blue); }
+    button:focus-visible, a:focus-visible { outline: 3px solid #ffdc42; outline-offset: 3px; }
+    main { width: min(1100px, 100%); margin: 0 auto; padding: 2rem 1.1rem 5rem; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 1.5rem;
+      margin: .5rem 0 2rem;
+      padding: clamp(1.3rem, 4vw, 2.5rem);
+      border-radius: 1.2rem;
+      color: #fff;
+      background: linear-gradient(125deg, #363235, #6b6366 70%, #84797e);
+    }
+    .hero h1 { margin: 0 0 .45rem; font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.08; }
+    .hero p { margin: 0; color: #f4f1f2; }
+    .version { white-space: nowrap; text-align: right; color: #eee; font-size: .95rem; }
+    .contents, .manual-section {
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--card);
+      box-shadow: 0 4px 16px #2c203012;
+    }
+    .contents { margin-bottom: 1.25rem; padding: 1.2rem 1.35rem; }
+    .contents h2 { margin: 0 0 .65rem; font-size: 1rem; }
+    .contents ul { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+    .contents a { display: inline-block; padding: .35rem .65rem; border-radius: 99px; background: #f0f5ff; text-decoration: none; }
+    .manual-section { scroll-margin-top: 78px; margin: 1.2rem 0; padding: clamp(1.15rem, 3vw, 2rem); }
+    .manual-section > h2 { margin: 0 0 1rem; padding-bottom: .55rem; border-bottom: 3px solid var(--blue); font-size: clamp(1.45rem, 3vw, 2rem); }
+    h3 { margin: 1.55rem 0 .45rem; font-size: 1.2rem; }
+    h4 { margin: .8rem 0 .35rem; }
+    p { line-height: 1.62; }
+    li { margin: .32rem 0; line-height: 1.55; }
+    .note { padding: .85rem 1rem; border-left: 4px solid #66a8e8; border-radius: .3rem; background: #f1f7ff; }
+    .rules, .two-column, .figure-grid, .action-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .rule, .step-card, .action-card { padding: 1rem; border: 1px solid var(--line); border-radius: .8rem; background: #fcfbfc; }
+    .rule h3, .action-card h3, .step-card h3 { margin-top: 0; }
+    .figure-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+    figure { min-width: 0; margin: 1rem 0; padding: .75rem; border: 1px solid var(--line); border-radius: .8rem; background: #faf9fa; }
+    figure img { display: block; width: 100%; max-height: 42rem; object-fit: contain; object-position: top center; }
+    figure.screenshot img { width: min(100%, 34rem); margin: 0 auto; }
+    figure.strip img { max-height: 13rem; }
+    figcaption { margin-top: .55rem; color: #565258; font-size: .92rem; line-height: 1.45; }
+    .screenshot-note { color: #625e63; font-size: .9rem; }
+    .credits { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .7rem; }
+    .credits div { padding: .85rem; border-radius: .7rem; background: #f6f5f6; }
+    footer { padding: 1.5rem 0; color: #666; text-align: center; font-size: .9rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 620px) {
+      .topbar { min-height: 54px; padding: .45rem .6rem; }
+      .brand img { width: 90px; }
+      .top-actions { gap: .35rem; }
+      .home-link { min-height: 34px; padding: .35rem .55rem; font-size: .9rem; }
+      .language-tab { min-height: 30px; padding: .25rem .55rem; font-size: .9rem; }
+      main { padding: 1rem .7rem 3rem; }
+      .hero { grid-template-columns: 1fr; align-items: start; gap: .7rem; }
+      .version { text-align: left; }
+      .rules, .two-column, .action-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar { position: static; box-shadow: none; }
+      .top-actions, .contents { display: none; }
+      main { width: 100%; padding: 0; }
+      .manual-section, figure { break-inside: avoid; box-shadow: none; }
+      .language-panel[hidden] { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="vueno start page"><img src="/res/svg/logo.svg" alt="vueno"></a>
+    <div class="top-actions">
+      <a class="home-link" href="/" data-de="Zurück zum Spiel" data-en="Back to vueno">Zurück zum Spiel</a>
+      <div class="language-tabs" role="tablist" aria-label="Sprache / Language">
+        <button class="language-tab" id="tab-de" type="button" role="tab" aria-controls="manual-de" aria-selected="true" tabindex="0" data-locale="de">Deutsch</button>
+        <button class="language-tab" id="tab-en" type="button" role="tab" aria-controls="manual-en" aria-selected="false" tabindex="-1" data-locale="en">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article class="language-panel" id="manual-de" role="tabpanel" aria-labelledby="tab-de" lang="de" data-panel="de">
+      <div class="hero">
+        <div><h1>Spielanleitung</h1><p>vueno – UNO online mit Freunden oder allein spielen</p></div>
+        <div class="version">Version 3.0<br>28. November 2026</div>
+      </div>
+
+      <nav class="contents" aria-label="Inhalt">
+        <h2>Inhalt</h2>
+        <ul>
+          <li><a href="#de-news">Neuigkeiten</a></li><li><a href="#de-rules">Spielanleitung</a></li>
+          <li><a href="#de-create">Spiel anlegen</a></li><li><a href="#de-lobby">Spieler zusammenstellen</a></li>
+          <li><a href="#de-join">Spiel beitreten</a></li><li><a href="#de-play">Spielen</a></li>
+          <li><a href="#de-switch">Gerät wechseln</a></li><li><a href="#de-chat">Chat</a></li>
+          <li><a href="#de-settings">Design und Tokens</a></li><li><a href="#de-tech">Technische Hinweise</a></li><li><a href="#de-credits">Credits</a></li>
+        </ul>
+      </nav>
+
+      <section class="manual-section" id="de-news">
+        <h2>Neuigkeiten</h2>
+        <h3>Änderungen von Version 2.0 auf Version 3.0</h3>
+        <ul>
+          <li>Die Codebase wurde von Java und Spring Boot auf ein Node.js-/TypeScript-Backend mit Express und ein Vue-3-/TypeScript-Frontend umgestellt.</li>
+          <li>Der Name wurde von JavaUno zu vueno geändert.</li>
+          <li>Die House Rules <strong>+2/+4 stapeln</strong>, <strong>7-0-Regel</strong> und <strong>Aktionskarte zum Start</strong> lassen sich je Spiel in der Lobby ein- oder ausschalten.</li>
+        </ul>
+        <h3>Änderungen von Version 1.0 auf Version 2.0</h3>
+        <ul>
+          <li>Mehrere Karten, die gezogen werden müssen, werden in einer Aktion aufgenommen.</li>
+          <li>QR-Codes können direkt auf der vueno-Webseite gescannt werden; eine separate QR-Scanner-App ist nicht nötig.</li>
+          <li>Ein laufendes Spiel kann zwischen Geräten gewechselt werden.</li>
+          <li>Du kannst ein laufendes Spiel verlassen. Dein Spieler wird dann zum Bot.</li>
+          <li>Bots lassen sich während eines laufenden Spiels entfernen. Andere Spieler können entfernt werden, indem sie erst in einen Bot verwandelt werden. Sie können diesen Vorgang innerhalb von 10 Sekunden abbrechen.</li>
+          <li>Alle menschlichen Spieler können gemeinsam eine Runde beenden. Das beendet nur die Runde und löscht nicht das Spiel.</li>
+          <li>Der Startspieler wird zufällig bestimmt. Wenn der Gewinner einer Runde noch mitspielt, beginnt er die nächste Runde.</li>
+          <li>Beim Anlegen eines neuen Spiels werden Spiele gelöscht, in denen 8 Stunden lang keine Aktion stattgefunden hat (zuvor: 30 Minuten).</li>
+          <li>Die Gewinneransicht zeigt die zuletzt gelegte Karte.</li>
+          <li>Der Chat ermöglicht Nachrichten direkt auf der vueno-Webseite; Einladungslinks können nativ geteilt werden.</li>
+          <li>Das Design erhielt neue Karten, animierte Aktionen, abgedunkelte unpassende Karten, Symbole in Buttons und ein Dark Theme. Dazu kamen kleinere Fehlerbehebungen und Designanpassungen.</li>
+        </ul>
+        <p>Seit Version 3.0 gibt es außerdem das optionale Feature <a href="#de-token">Tokenized-Game-Create</a>.</p>
+      </section>
+
+      <section class="manual-section" id="de-rules">
+        <h2>Spielanleitung</h2>
+        <h3>Die Karten</h3>
+        <p>Ein UNO-Spiel enthält 108 Karten:</p>
+        <ul class="two-column">
+          <li>Je 19 rote, grüne, blaue und gelbe Zahlenkarten (0 bis 9)</li>
+          <li>8 „+2“-Karten, je 2 pro Farbe</li><li>8 Retour-Karten, je 2 pro Farbe</li>
+          <li>8 Aussetzen-Karten, je 2 pro Farbe</li><li>4 Joker und 4 „+4“-Joker</li>
+        </ul>
+        <h3>Ziel des Spiels</h3>
+        <p>Wer zuerst alle Karten abgelegt hat, gewinnt die Runde. Pro Spielzug darf höchstens eine Karte gelegt werden.</p>
+        <h3>Spielbeginn</h3>
+        <p>Jeder Spieler erhält 7 Karten. Die übrigen Karten bilden den Kartenstock. Ist die House Rule „Aktionskarte zum Start“ aktiv, kann die erste offene Karte eine Aktionskarte sein und ihre Wirkung tritt sofort ein. Ist sie ausgeschaltet, wird eine Zahlenkarte aufgedeckt. Der Startspieler wird zufällig bestimmt; wenn der Gewinner der vorherigen Runde noch dabei ist, beginnt er.</p>
+        <h3>Spielverlauf</h3>
+        <p>Du kannst gegen computergesteuerte Gegner oder mit Freunden spielen, die du per Link oder QR-Code einlädst. Lege eine Handkarte ab, die der obersten Karte nach Zahl, Farbe oder Symbol entspricht. Joker können immer gelegt werden.</p>
+        <p>Liegt beispielsweise eine rote 7 oben, kannst du eine rote Karte oder eine 7 jeder Farbe legen. Ein Joker ist ebenfalls erlaubt. Hast du keine passende Karte, ziehst du eine. Ist sie spielbar, darfst du sie direkt legen, musst es aber nicht. Du darfst auch eine spielbare Karte freiwillig behalten; dann ziehst du eine Karte. Nach dem Ziehen darfst du nur diese gezogene Karte legen. Die Runde endet, sobald ein Spieler keine Karten mehr hat.</p>
+        <div class="action-grid">
+          <div class="action-card"><h3>„+2“-Karte</h3><p>Der nächste Spieler zieht 2 Karten. Ist „+2/+4 stapeln“ aktiv, kann er stattdessen eine +2- oder +4-Karte legen. Die Ziehpflicht wird weitergegeben und addiert sich.</p></div>
+          <div class="action-card"><h3>Retour-Karte</h3><p>Ändert die Spielrichtung. Bei zwei Spielern wirkt sie wie eine Aussetzen-Karte; der Spieler, der sie legt, ist direkt noch einmal dran.</p></div>
+          <div class="action-card"><h3>Aussetzen-Karte</h3><p>Der nächste Spieler wird übersprungen.</p></div>
+          <div class="action-card"><h3>Joker</h3><p>Kann immer gelegt werden. Der Spieler wählt die Farbe, die als Nächstes gespielt werden soll.</p></div>
+          <div class="action-card"><h3>„+4“-Joker</h3><p>Wie ein Joker, zusätzlich zieht der nächste Spieler 4 Karten. Bei aktiver Regel „+2/+4 stapeln“ kann er mit einer +2- oder +4-Karte kontern; die Ziehpflichten addieren sich.</p></div>
+        </div>
+        <h3>House Rules</h3>
+        <p>Die Regeln können vor jeder Runde in der Lobby für das jeweilige Spiel geändert werden. Bei neu angelegten Spielen sind alle drei standardmäßig aktiv.</p>
+        <div class="rules">
+          <div class="rule"><h3>+2/+4 stapeln</h3><p>Eine Ziehpflicht kann mit einer +2- oder +4-Karte weitergegeben werden. Die Werte addieren sich, zum Beispiel +2 und +4 zu insgesamt 6 Karten.</p></div>
+          <div class="rule"><h3>7-0-Regel</h3><p>Wer eine 7 legt, tauscht die Hand mit einem ausgewählten Spieler. Eine 0 gibt alle Hände in aktueller Spielrichtung weiter.</p></div>
+          <div class="rule"><h3>Aktionskarte zum Start</h3><p>Die erste offene Karte darf eine Aktionskarte sein. Ihre Wirkung tritt sofort ein, zum Beispiel Aussetzen, Richtungswechsel, Ziehpflicht oder Farbauswahl.</p></div>
+        </div>
+        <p class="note"><strong>Rundenende:</strong> Wer seine letzte Karte legt, gewinnt. Es ist unerheblich, welche passende Karte gelegt wurde oder was der nächste Spieler hätte legen können.</p>
+        <h3>„Uno“-Strafe</h3>
+        <p>Wenn du nur noch eine Karte hast, musst du am Ende deines Spielzugs den „Uno“-Button drücken. Vergisst du es, ziehst du zu Beginn deines nächsten Spielzugs 2 Strafkarten. Sagst du „Uno“, obwohl du mehr als eine Karte hast, ziehst du ebenfalls 2 Strafkarten.</p>
+      </section>
+
+      <section class="manual-section" id="de-create">
+        <h2>Spiel anlegen</h2>
+        <ol>
+          <li>Öffne vueno und betätige den grünen „Uno-Spiel erstellen“-Button.</li>
+          <li>Du kannst optional einen Namen eingeben. Spieler ohne Namen werden durchnummeriert.</li>
+          <li>Betätige „Jetzt loslegen“.</li>
+        </ol>
+        <p class="note">Wenn Tokenized-Game-Create aktiviert ist, benötigst du zum Anlegen eines Spiels einen gültigen Token. Siehe <a href="#de-token">Tokenized-Game-Create</a>.</p>
+        <figure class="screenshot"><img src="/manual-assets/create-game.png" alt="vueno-Startseite mit Button zum Erstellen eines Spiels"><figcaption>Startansicht: Spiel erstellen oder auf ein anderes Gerät wechseln.</figcaption></figure>
+      </section>
+
+      <section class="manual-section" id="de-lobby">
+        <h2>Spieler zusammenstellen</h2>
+        <p>In der Lobby kannst du Mitspieler hinzufügen: teile oder kopiere einen Einladungslink, zeige einen QR-Code oder füge einen computergesteuerten Gegner hinzu. Der Name eines Bots ist optional. Du kannst dein Spiel verlassen oder andere Mitspieler entfernen. Vor jeder Runde lassen sich die House Rules anpassen.</p>
+        <p>Ein Spiel benötigt mindestens 2 und höchstens 8 Spieler. Menschen, die du aus der Lobby entfernst, werden zunächst zu Bots; diese kannst du danach entfernen.</p>
+        <div class="figure-grid">
+          <figure class="screenshot"><img src="/manual-assets/player-lobby.png" alt="Lobby mit drei Spielern, Einladungsoptionen und House Rules"><figcaption>Spielerlobby mit Einladungsoptionen und Einstellmöglichkeiten.</figcaption></figure>
+          <figure class="screenshot"><img src="/manual-assets/invitation-qr.png" alt="Einladungsansicht mit angezeigtem QR-Code"><figcaption>Ein QR-Code zum Beitritt kann direkt in vueno angezeigt werden.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="manual-section" id="de-join">
+        <h2>Spiel beitreten</h2>
+        <ol>
+          <li>Öffne den Einladungslink oder scanne den QR-Code mit dem „QR-Code scannen“-Button.</li>
+          <li>Gib optional einen Namen ein.</li>
+          <li>Betätige „Jetzt mitspielen“.</li>
+        </ol>
+        <figure class="screenshot"><img src="/manual-assets/join-game.png" alt="Einladungsansicht mit Namensfeld und Jetzt mitspielen Button"><figcaption>Einladung angenommen: Namen eingeben und beitreten.</figcaption></figure>
+      </section>
+
+      <section class="manual-section" id="de-play">
+        <h2>Spiel-Start und -Ende</h2>
+        <p>Starte eine Runde mit „Runde starten“. In der laufenden Runde kannst du mit allen menschlichen Spielern gemeinsam eine Runde beenden: Jeder stellt eine Beendigungsanfrage, die er zurücknehmen kann. Wenn alle ihre Anfrage aufrechterhalten, endet die Runde; das Spiel bleibt bestehen.</p>
+        <p>Wenn du das Spiel während einer Runde verlässt, wird dein Spieler in einen Bot umgewandelt. Andere Spieler können dich aus der Partie entfernen. Beim Entfernen eines menschlichen Spielers kann dieser die Umwandlung innerhalb von 10 Sekunden abbrechen.</p>
+        <figure class="screenshot"><img src="/manual-assets/start-round.png" alt="Ansicht der Spielerlobby vor dem Start der Runde"><figcaption>Die Runde beginnt über den Button am unteren Rand der Lobby.</figcaption></figure>
+        <figure class="screenshot"><img src="/manual-assets/remove-player.png" alt="Spielerkarte mit X Button zum Entfernen"><figcaption>Spieler können über das X an ihrer Kartenanzeige entfernt werden.</figcaption></figure>
+
+        <h2>Spielen</h2>
+        <h3>Spielerübersicht</h3>
+        <p>Oben siehst du Namen und Kartenanzahl der anderen Spieler. Ein grüner Balken markiert den Spieler am Zug und läuft innerhalb von 3 Sekunden ab. Bei umgekehrter Spielrichtung werden die Spieler in umgekehrter Reihenfolge angezeigt.</p>
+        <div class="figure-grid">
+          <figure class="strip"><img src="/manual-assets/player-order.png" alt="Spielerübersicht bei Vorwärtsrichtung"><figcaption>Vorwärtsrichtung.</figcaption></figure>
+          <figure class="strip"><img src="/manual-assets/player-order-reversed.png" alt="Spielerübersicht bei Rückwärtsrichtung"><figcaption>Rückwärtsrichtung.</figcaption></figure>
+        </div>
+        <h3>Der Tisch</h3>
+        <ul>
+          <li><strong>Ablagestapel:</strong> Hier legst du Karten ab. Ein Joker wird nach deiner Farbauswahl entsprechend eingefärbt.</li>
+          <li><strong>Uno-Button:</strong> Betätige ihn, sobald du nur noch eine Karte auf der Hand hast, und bevor der nächste Spieler am Zug ist.</li>
+          <li><strong>Kartenstock:</strong> Tippe darauf, um eine Karte zu ziehen. Eine blaue oder rote Zahl zeigt eine Ziehpflicht an. Mehrere Strafkarten werden je Ursache in einer Aktion gezogen.</li>
+          <li><strong>Farbauswahl:</strong> Nach einem Joker kannst du die gewünschte Farbe wählen.</li>
+        </ul>
+        <div class="figure-grid">
+          <figure class="strip"><img src="/manual-assets/wild-color-choice.png" alt="Joker und Farbauswahl im Spiel"><figcaption>Der Joker und die Farbwahl.</figcaption></figure>
+          <figure class="strip"><img src="/manual-assets/uno-button.png" alt="Uno Button und Kartenauswahl"><figcaption>Uno-Button und Ablagestapel.</figcaption></figure>
+          <figure class="strip"><img src="/manual-assets/draw-penalty.png" alt="Anzeige einer Ziehpflicht"><figcaption>Anzeige einer Ziehpflicht.</figcaption></figure>
+        </div>
+        <h3>Deine Karten</h3>
+        <p>Deine Handkarten stehen unten. Unpassende Karten werden abgedunkelt. Tippe auf eine Karte, um sie zu legen. Der grüne Balken zeigt, dass du am Zug bist; sein Countdown läuft über 3 Sekunden. In dieser Zeit musst du gegebenenfalls „Uno“ sagen.</p>
+        <figure class="screenshot"><img src="/manual-assets/game-view.png" alt="Spielansicht mit Gegnerkarten, Ablagestapel, Uno Button und eigener Hand"><figcaption>Spielansicht mit Tisch und Handkarten. Die Abbildungen zeigen die deutsche Oberfläche; die Bedienelemente sind in der englischen Oberfläche an derselben Stelle.</figcaption></figure>
+        <h3>Rundenende</h3>
+        <p>Wenn ein Spieler seine letzte Karte ablegt, wird die Gewinneransicht angezeigt. Sie zeigt den Gewinner und seine letzte Karte.</p>
+      </section>
+
+      <section class="manual-section" id="de-switch">
+        <h2>Gerät wechseln</h2>
+        <p>Du kannst ein bestehendes Spiel zwischen Geräten verschieben, zum Beispiel zwischen PC und Smartphone.</p>
+        <ol>
+          <li>Betätige auf beiden Geräten „Gerät wechseln“. In der Start- und Lobbyansicht befindet sich der Button unten, in der laufenden Runde unten links.</li>
+          <li>Wähle einen Weg: Zeige auf einem Gerät einen QR-Code an oder kopiere dort die Adresse. Dafür betätigst du „QR-Code anzeigen / Adresse kopieren“ und anschließend bei Bedarf „Adresse kopieren“.</li>
+          <li>Scanne den QR-Code auf dem Zielgerät oder öffne dort im Browser die kopierte Adresse. Der Wechsel erfolgt automatisch.</li>
+        </ol>
+        <p class="note">Der Wechsel funktioniert in beide Richtungen. Der QR-Code kann auf jedem der Geräte angezeigt werden.</p>
+        <figure class="screenshot"><img src="/manual-assets/switch-device.png" alt="Dialog zum Wechseln des Spiels auf ein anderes Gerät"><figcaption>QR-Code anzeigen oder einen QR-Code scannen.</figcaption></figure>
+      </section>
+
+      <section class="manual-section" id="de-chat">
+        <h2>Chat</h2>
+        <p>Du kannst direkt in vueno mit den anderen Spielern schreiben, ohne eine separate Messenger-Gruppe zu benötigen. Der Chat unterstützt Text und Emojis, zeigt die Uhrzeit, aber kein Datum und keinen Gelesen-Status. Formatierung, Dateianhänge und Sprachnachrichten werden nicht unterstützt.</p>
+        <h3>Ansicht wechseln und schreiben</h3>
+        <p>Öffne den Chat über das Symbol oben rechts. Ein grüner Punkt zeigt ungelesene Nachrichten an. Über den Zurück-Pfeil kommst du zur vorherigen Ansicht. Zum Schreiben gibst du deine Nachricht in das Feld unten ein und betätigst den Senden-Button.</p>
+        <p class="note">Chatnachrichten werden zusammen mit dem Spiel gelöscht, zum Beispiel wenn alle menschlichen Spieler das Spiel verlassen haben.</p>
+        <figure class="screenshot"><img src="/manual-assets/chat.png" alt="Chat mit zwei Nachrichten und Eingabefeld"><figcaption>Der Chat auf einem Smartphone.</figcaption></figure>
+      </section>
+
+      <section class="manual-section" id="de-settings">
+        <h2>Design und Tokenized-Game-Create</h2>
+        <h3>Dark Theme</h3>
+        <p>Vueno bietet ein helles und ein dunkles Design. Betätige das Mond- oder Sonnen-Symbol neben dem Logo, um umzuschalten. Die Einstellung wird im Browser gespeichert.</p>
+        <div class="figure-grid">
+          <figure class="strip"><img src="/manual-assets/header-light.png" alt="Header im hellen Theme mit Mond-Schalter"><figcaption>Helles Theme: Mond-Symbol schaltet um.</figcaption></figure>
+          <figure class="strip"><img src="/manual-assets/header-dark.png" alt="Header im dunklen Theme mit Sonnen-Schalter"><figcaption>Dunkles Theme: Sonnen-Symbol schaltet um.</figcaption></figure>
+        </div>
+        <h3 id="de-token">Tokenized-Game-Create</h3>
+        <p>Seit Version 3.0 gibt es das optionale Feature <code>tokenized-game-create</code>. Es wird auf dem Backend ein- oder ausgeschaltet. Ist es aktiv, brauchst du einen Token (Berechtigungscode), um selbst ein Spiel anzulegen. Bestehenden Spielen kannst du weiterhin über eine Einladung beitreten.</p>
+        <h4>Woher bekomme ich einen Token?</h4>
+        <p>Wenn du berechtigt bist, erhältst du möglicherweise einen Link per WhatsApp. Beim Öffnen wird der Token im Browser gespeichert.</p>
+        <h4>Ich habe keinen Token. Was bedeutet das?</h4>
+        <ul>
+          <li>Ist das Feature ausgeschaltet, kannst du ein Spiel ohne Token anlegen. Der Button „Uno-Spiel erstellen“ ist grün.</li>
+          <li>Ist es eingeschaltet, benötigst du eine Berechtigung. Ohne Token ist der Button grau und du kannst kein eigenes Spiel anlegen.</li>
+        </ul>
+        <h4>Warum gibt es diese Beschränkung?</h4>
+        <p>Vueno ist ein privates Fun-Projekt auf einem günstigen Server mit begrenzter Kapazität. Tokens begrenzen, wer neue Spiele anlegen kann. Jeder Token kann einzeln vom Server entfernt werden, wenn er geteilt wurde.</p>
+        <div class="figure-grid">
+          <figure class="strip"><img src="/manual-assets/token-available.png" alt="Grüner Button zum Erstellen eines Spiels"><figcaption>Token vorhanden oder nicht erforderlich.</figcaption></figure>
+          <figure class="strip"><img src="/manual-assets/token-required.png" alt="Grauer Button zum Erstellen eines Spiels mit Hinweis auf erforderlichen Token"><figcaption>Token erforderlich.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="manual-section" id="de-tech">
+        <h2>Technische Hinweise</h2>
+        <h3>Push-Nachrichten im Stromsparmodus</h3>
+        <p>Smartphones und Laptops verzögern Push-Nachrichten im Stromspar- oder Akku-Sparmodus manchmal. Vueno nutzt sie, um Aktionen der Mitspieler und daraus entstehende Änderungen zeitnah anzuzeigen. Schalte den Stromsparmodus beim Spielen nach Möglichkeit aus. Wenn Aktualisierungen hängen bleiben, kann ein Neuladen der Seite helfen.</p>
+        <h3>Darkmode von Samsung Internet</h3>
+        <p>Samsung Internet hat einen eigenen Darkmode, dessen Farbanpassungen Webseitenbetreiber nicht steuern können. Dabei kann der Kontrast leiden. Wenn vueno in diesem Browser schlecht aussieht, deaktiviere dessen Darkmode.</p>
+      </section>
+
+      <section class="manual-section" id="de-credits">
+        <h2>Credits</h2>
+        <div class="credits">
+          <div><strong>Idee</strong><br>Johanna Herrmann<br>Pascal Gerstner*</div>
+          <div><strong>Planung</strong><br>Johanna Herrmann<br>Pascal Gerstner*</div>
+          <div><strong>Design</strong><br>Johanna Herrmann<br>Kartendesign basiert auf einem Design von Denis Oster*</div>
+          <div><strong>Technik</strong><br>Node.js, TypeScript, HTML, CSS, Express, Vue 3, SockJS/STOMP, Vite, Vitest und Jest</div>
+          <div><strong>Werkzeuge und Bibliotheken</strong><br>QR-Code-Generator von Kazuhiko Arase, QR-Code-Scanner von nimiq, Toasts von Michael Cheng, Git, GIMP und Codex von OpenAI</div>
+        </div>
+        <p class="screenshot-note">* Kollegen aus der Umschulung zur Fachinformatikerin. Sie waren an der früheren Desktop-Version beteiligt, nicht an der aktuellen Webapp.</p>
+      </section>
+      <footer>vueno · Spielanleitung · Version 3.0</footer>
+    </article>
+
+    <article class="language-panel" id="manual-en" role="tabpanel" aria-labelledby="tab-en" lang="en" data-panel="en" hidden>
+      <div class="hero">
+        <div><h1>Game guide</h1><p>vueno – play UNO online with friends or on your own</p></div>
+        <div class="version">Version 3.0<br>28 November 2026</div>
+      </div>
+
+      <nav class="contents" aria-label="Contents">
+        <h2>Contents</h2>
+        <ul>
+          <li><a href="#en-news">What's new</a></li><li><a href="#en-rules">How to play</a></li>
+          <li><a href="#en-create">Create a game</a></li><li><a href="#en-lobby">Set up players</a></li>
+          <li><a href="#en-join">Join a game</a></li><li><a href="#en-play">Play</a></li>
+          <li><a href="#en-switch">Switch devices</a></li><li><a href="#en-chat">Chat</a></li>
+          <li><a href="#en-settings">Theme and tokens</a></li><li><a href="#en-tech">Technical notes</a></li><li><a href="#en-credits">Credits</a></li>
+        </ul>
+      </nav>
+
+      <section class="manual-section" id="en-news">
+        <h2>What's new</h2>
+        <h3>Changes from version 2.0 to 3.0</h3>
+        <ul>
+          <li>The codebase moved from Java and Spring Boot to a Node.js/TypeScript backend with Express and a Vue 3/TypeScript frontend.</li>
+          <li>The name changed from JavaUno to vueno.</li>
+          <li>The <strong>+2/+4 stacking</strong>, <strong>7-0 rule</strong>, and <strong>action card to start</strong> house rules can be enabled or disabled for each game in its lobby.</li>
+        </ul>
+        <h3>Changes from version 1.0 to 2.0</h3>
+        <ul>
+          <li>Multiple penalty cards are now drawn in a single action.</li>
+          <li>QR codes can be scanned directly on the vueno website; no separate QR scanner app is needed.</li>
+          <li>You can move an ongoing game between your devices.</li>
+          <li>You can leave an ongoing game. Your player then becomes a bot.</li>
+          <li>Bots can be removed during a game. Other players can be removed by first turning them into bots; they have 10 seconds to cancel this change.</li>
+          <li>All human players can agree to end a round. This ends only the round and does not delete the game.</li>
+          <li>The starting player is chosen at random. If the previous round's winner is still playing, they start the next round.</li>
+          <li>When a new game is created, games with no activity for 8 hours are deleted (previously: 30 minutes).</li>
+          <li>The winner view now shows the last card played.</li>
+          <li>The built-in chat lets players message each other on vueno; invitation links can be shared natively.</li>
+          <li>The design gained new cards, animated actions, dimmed unplayable cards, button icons, and a dark theme, along with smaller bug fixes and design updates.</li>
+        </ul>
+        <p>Version 3.0 also adds the optional <a href="#en-token">Tokenized-Game-Create</a> feature.</p>
+      </section>
+
+      <section class="manual-section" id="en-rules">
+        <h2>How to play</h2>
+        <h3>The cards</h3>
+        <p>An UNO deck contains 108 cards:</p>
+        <ul class="two-column">
+          <li>19 number cards in each of red, green, blue, and yellow (0 through 9)</li>
+          <li>8 Draw Two cards, 2 of each color</li><li>8 Reverse cards, 2 of each color</li>
+          <li>8 Skip cards, 2 of each color</li><li>4 Wild cards and 4 Wild Draw Four cards</li>
+        </ul>
+        <h3>Object of the game</h3>
+        <p>The first player to get rid of all their cards wins the round. A player may play at most one card per turn.</p>
+        <h3>Starting a round</h3>
+        <p>Each player is dealt 7 cards. The remaining cards form the draw pile. If the “Action card to start” house rule is enabled, the first face-up card may be an action card and its effect applies immediately. If it is disabled, a number card is revealed. The starting player is chosen at random; if the previous winner is still playing, they start.</p>
+        <h3>Taking turns</h3>
+        <p>You can play against computer-controlled opponents or with friends invited by link or QR code. Play a card that matches the top card by number, color, or symbol. Wild cards can always be played.</p>
+        <p>For example, if a red 7 is on top, you can play any red card or any 7. You can also play a Wild card. If you have no matching card, draw one. If it is playable, you may play it immediately, but you do not have to. You may also choose not to play a card already in your hand; in that case, draw one. After drawing, you may only play the card you just drew. A round ends when a player has no cards left.</p>
+        <div class="action-grid">
+          <div class="action-card"><h3>Draw Two</h3><p>The next player draws 2 cards. If “+2/+4 stacking” is enabled, they may play a +2 or +4 instead. The penalty passes on and the card values add up.</p></div>
+          <div class="action-card"><h3>Reverse</h3><p>Reverses the direction of play. In a two-player game, it acts like a Skip, so the player who played it takes another turn.</p></div>
+          <div class="action-card"><h3>Skip</h3><p>The next player loses their turn.</p></div>
+          <div class="action-card"><h3>Wild</h3><p>Can always be played. The player chooses the color to be played next.</p></div>
+          <div class="action-card"><h3>Wild Draw Four</h3><p>Works like a Wild, and the next player draws 4 cards. If “+2/+4 stacking” is enabled, they may counter with a +2 or +4; the penalties add up.</p></div>
+        </div>
+        <h3>House rules</h3>
+        <p>House rules can be changed for each game in the lobby before a round begins. All three are enabled by default in newly created games.</p>
+        <div class="rules">
+          <div class="rule"><h3>+2/+4 stacking</h3><p>A draw penalty can be passed on with a +2 or +4 card. Values add up, for example +2 and +4 make a total of 6 cards.</p></div>
+          <div class="rule"><h3>7-0 rule</h3><p>Playing a 7 swaps your hand with a player you choose. A 0 passes every player's hand in the current direction of play.</p></div>
+          <div class="rule"><h3>Action card to start</h3><p>The first face-up card may be an action card. Its effect applies immediately, such as skipping a player, reversing direction, drawing cards, or choosing a color.</p></div>
+        </div>
+        <p class="note"><strong>End of round:</strong> A player wins as soon as they play their last card. The next player does not get to play a card first.</p>
+        <h3>Calling UNO</h3>
+        <p>When you have one card left, press the UNO button at the end of your turn. If you forget, draw 2 penalty cards at the start of your next turn. Calling UNO while you still have more than one card also incurs a 2-card penalty.</p>
+      </section>
+
+      <section class="manual-section" id="en-create">
+        <h2>Create a game</h2>
+        <ol>
+          <li>Open vueno and press the green “Create UNO game” button.</li>
+          <li>You may enter a name. Players without a name are numbered automatically.</li>
+          <li>Press “Start now”.</li>
+        </ol>
+        <p class="note">If Tokenized-Game-Create is enabled, you need a valid token to create a game. See <a href="#en-token">Tokenized-Game-Create</a>.</p>
+        <figure class="screenshot"><img src="/manual-assets/create-game.png" alt="vueno start page with the create game button"><figcaption>Start view: create a game or move an existing game to another device.</figcaption></figure>
+      </section>
+
+      <section class="manual-section" id="en-lobby">
+        <h2>Set up players</h2>
+        <p>In the lobby, invite people by sharing or copying a link, showing a QR code, or adding a computer-controlled opponent. A bot's name is optional. You can leave your game or remove other players. House rules can be adjusted before each round.</p>
+        <p>A game needs at least 2 and no more than 8 players. When you remove a human player from the lobby, they first become a bot, which you can then remove.</p>
+        <div class="figure-grid">
+          <figure class="screenshot"><img src="/manual-assets/player-lobby.png" alt="game lobby with players, invitation options, and house rules"><figcaption>Lobby with invitation options and game settings.</figcaption></figure>
+          <figure class="screenshot"><img src="/manual-assets/invitation-qr.png" alt="invitation view with a QR code"><figcaption>Show an invitation QR code directly in vueno.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="manual-section" id="en-join">
+        <h2>Join a game</h2>
+        <ol>
+          <li>Open the invitation link, or scan the QR code using the “Scan QR code” button.</li>
+          <li>You may enter a name.</li>
+          <li>Press “Join now”.</li>
+        </ol>
+        <figure class="screenshot"><img src="/manual-assets/join-game.png" alt="invitation view with a name field and join button"><figcaption>Accept an invitation by entering a name and joining.</figcaption></figure>
+      </section>
+
+      <section class="manual-section" id="en-play">
+        <h2>Starting and ending a round</h2>
+        <p>Press “Start round” to begin. During a round, all human players can agree to end it. Each player requests the end and can withdraw their request. The round ends when everyone keeps their request active; the game itself remains available.</p>
+        <p>If you leave during a round, your player becomes a bot. Other players can remove you from the game. A human player has 10 seconds to cancel the request to become a bot.</p>
+        <figure class="screenshot"><img src="/manual-assets/start-round.png" alt="game lobby before a round starts"><figcaption>Start the round using the button at the bottom of the lobby.</figcaption></figure>
+        <figure class="screenshot"><img src="/manual-assets/remove-player.png" alt="player card with an X button for removal"><figcaption>Remove a player using the X on their card count.</figcaption></figure>
+        <h2>Playing</h2>
+        <h3>Player overview</h3>
+        <p>At the top, you can see other players' names and card counts. A green bar marks whose turn it is and counts down over 3 seconds. Players are shown in reverse order when play direction changes.</p>
+        <div class="figure-grid">
+          <figure class="strip"><img src="/manual-assets/player-order.png" alt="player overview in forward direction"><figcaption>Forward direction.</figcaption></figure>
+          <figure class="strip"><img src="/manual-assets/player-order-reversed.png" alt="player overview in reverse direction"><figcaption>Reverse direction.</figcaption></figure>
+        </div>
+        <h3>The table</h3>
+        <ul>
+          <li><strong>Discard pile:</strong> Play cards here. After you choose a color for a Wild, the card is tinted to show it.</li>
+          <li><strong>UNO button:</strong> Press it when you have one card left, before the next player takes their turn.</li>
+          <li><strong>Draw pile:</strong> Tap it to draw. A blue or red number indicates a draw penalty. Multiple penalty cards are drawn in one action for each cause.</li>
+          <li><strong>Color selection:</strong> After playing a Wild, choose the color you want to continue with.</li>
+        </ul>
+        <div class="figure-grid">
+          <figure class="strip"><img src="/manual-assets/wild-color-choice.png" alt="Wild card and color selection"><figcaption>The Wild card and color selection.</figcaption></figure>
+          <figure class="strip"><img src="/manual-assets/uno-button.png" alt="UNO button and cards"><figcaption>UNO button and discard pile.</figcaption></figure>
+          <figure class="strip"><img src="/manual-assets/draw-penalty.png" alt="draw penalty indicator"><figcaption>Draw penalty indicator.</figcaption></figure>
+        </div>
+        <h3>Your cards</h3>
+        <p>Your cards are shown along the bottom. Unplayable cards are dimmed. Tap a card to play it. The green bar means it is your turn; its countdown lasts 3 seconds. If needed, call UNO before it runs out.</p>
+        <figure class="screenshot"><img src="/manual-assets/game-view.png" alt="game view showing opponent cards, discard pile, UNO button, and your hand"><figcaption>Game view with the table and your hand. Screenshots show the German interface; controls are in the same places in the English interface.</figcaption></figure>
+        <h3>Round end</h3>
+        <p>When a player has played their last card, the winner view shows who won and which card ended the round.</p>
+      </section>
+
+      <section class="manual-section" id="en-switch">
+        <h2>Switch devices</h2>
+        <p>You can move an existing game to another device, for example between a PC and a phone.</p>
+        <ol>
+          <li>Press “Switch device” on both devices. In the start and lobby views, it is at the bottom; during a round, it is at the bottom left.</li>
+          <li>Choose how to switch: show a QR code on one device, or copy its address. Press “Show QR code / copy link” and, if needed, “Copy link”.</li>
+          <li>Scan the QR code on the target device or open the copied address in its browser. The switch happens automatically.</li>
+        </ol>
+        <p class="note">You can switch in either direction. The QR code can be shown on either device.</p>
+        <figure class="screenshot"><img src="/manual-assets/switch-device.png" alt="dialog for moving a game to another device"><figcaption>Show a QR code or scan one.</figcaption></figure>
+      </section>
+
+      <section class="manual-section" id="en-chat">
+        <h2>Chat</h2>
+        <p>You can message other players directly in vueno without a separate messenger group. Chat supports text and emoji, and shows the time but not the date or read status. Formatting, attachments, and voice messages are not supported.</p>
+        <h3>Open the chat and send a message</h3>
+        <p>Open the chat using the icon at the top right. A green dot indicates unread messages. Use the back arrow to return to the previous view. Type in the field at the bottom and press the send button.</p>
+        <p class="note">Chat messages are deleted along with the game, for example when all human players have left.</p>
+        <figure class="screenshot"><img src="/manual-assets/chat.png" alt="chat with two messages and a message field"><figcaption>The chat on a phone.</figcaption></figure>
+      </section>
+
+      <section class="manual-section" id="en-settings">
+        <h2>Theme and Tokenized-Game-Create</h2>
+        <h3>Dark theme</h3>
+        <p>Vueno has a light and a dark theme. Press the moon or sun icon next to the logo to switch. Your choice is saved in the browser.</p>
+        <div class="figure-grid">
+          <figure class="strip"><img src="/manual-assets/header-light.png" alt="header in the light theme with a moon button"><figcaption>Light theme: press the moon icon to switch.</figcaption></figure>
+          <figure class="strip"><img src="/manual-assets/header-dark.png" alt="header in the dark theme with a sun button"><figcaption>Dark theme: press the sun icon to switch.</figcaption></figure>
+        </div>
+        <h3 id="en-token">Tokenized-Game-Create</h3>
+        <p>Since version 3.0, vueno has an optional feature called <code>tokenized-game-create</code>. It is enabled or disabled on the backend. When enabled, you need an authorization token to create a game. You can still join existing games through invitations.</p>
+        <h4>How do I get a token?</h4>
+        <p>If you are authorized, you may receive a link through WhatsApp. Opening it saves the token in your browser.</p>
+        <h4>I don't have a token. What does that mean?</h4>
+        <ul>
+          <li>If the feature is disabled, no token is required. The “Create UNO game” button is green.</li>
+          <li>If the feature is enabled, you need authorization. Without a token, the button is gray and you cannot create your own game.</li>
+        </ul>
+        <h4>Why is there a restriction?</h4>
+        <p>Vueno is a private fun project running on a low-cost server with limited capacity. Tokens limit who can create games. Each token can be removed from the server if it is shared.</p>
+        <div class="figure-grid">
+          <figure class="strip"><img src="/manual-assets/token-available.png" alt="green create game button"><figcaption>Token available or not required.</figcaption></figure>
+          <figure class="strip"><img src="/manual-assets/token-required.png" alt="gray create game button with token required message"><figcaption>Token required.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="manual-section" id="en-tech">
+        <h2>Technical notes</h2>
+        <h3>Push notifications in power-saving mode</h3>
+        <p>Phones and laptops may delay push notifications in power-saving mode. Vueno uses them to show other players' actions and resulting changes promptly. If possible, turn off power-saving mode while playing. Reloading the page may help if updates stop appearing.</p>
+        <h3>Samsung Internet dark mode</h3>
+        <p>Samsung Internet has its own dark mode, and website developers cannot control how it adjusts colors. Contrast can suffer. If vueno looks wrong in this browser, turn off its dark mode.</p>
+      </section>
+
+      <section class="manual-section" id="en-credits">
+        <h2>Credits</h2>
+        <div class="credits">
+          <div><strong>Idea</strong><br>Johanna Herrmann<br>Pascal Gerstner*</div>
+          <div><strong>Planning</strong><br>Johanna Herrmann<br>Pascal Gerstner*</div>
+          <div><strong>Design</strong><br>Johanna Herrmann<br>Card design based on a design by Denis Oster*</div>
+          <div><strong>Technology</strong><br>Node.js, TypeScript, HTML, CSS, Express, Vue 3, SockJS/STOMP, Vite, Vitest, and Jest</div>
+          <div><strong>Tools and libraries</strong><br>QR code generator by Kazuhiko Arase, QR code scanner by nimiq, toasts by Michael Cheng, Git, GIMP, and Codex by OpenAI</div>
+        </div>
+        <p class="screenshot-note">* Colleagues from vocational retraining as IT specialists. They contributed to the earlier desktop version, not the current web app.</p>
+      </section>
+      <footer>vueno · Game guide · Version 3.0</footer>
+    </article>
+  </main>
+
+  <script>
+    (() => {
+      const tabs = [...document.querySelectorAll('[data-locale]')];
+      const panels = [...document.querySelectorAll('[data-panel]')];
+      const homeLink = document.querySelector('.home-link');
+
+      function setLanguage(language, save = true) {
+        const selected = language === 'en' ? 'en' : 'de';
+        document.documentElement.lang = selected;
+        tabs.forEach(tab => {
+          const active = tab.dataset.locale === selected;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach(panel => { panel.hidden = panel.dataset.panel !== selected; });
+        homeLink.textContent = homeLink.dataset[selected];
+        if (save) {
+          try { localStorage.setItem('vueno-language', selected); } catch {}
+        }
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => setLanguage(tab.dataset.locale));
+        tab.addEventListener('keydown', event => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          const next = (index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+          tabs[next].focus();
+          setLanguage(tabs[next].dataset.locale);
+        });
+      });
+
+      let savedLanguage = 'de';
+      try { savedLanguage = localStorage.getItem('vueno-language') || 'de'; } catch {}
+      setLanguage(savedLanguage, false);
+    })();
+  </script>
+</body>
+</html>
