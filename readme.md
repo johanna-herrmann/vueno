@@ -17,10 +17,10 @@ This is a webapp, powered by Node.js and Vue.js, written in TypeScript.
     
 ## How to run
 * Pre-requisite: NodeJS
-* build it with 'npm run build'
-* then start it with the public domain, for example `npm run start vueno.example.com`
+* build it with the public domain, for example `npm run build vueno.example.com`
+* then run with `npm run start`
 
-At startup, the backend adds `https://vueno.example.com` to the existing Open Graph image path and writes the absolute URL into `backend/static/index.html` and `backend/static/invitation.html`.
+During the build, the public domain is combined with the existing Open Graph image path and written into the built `index.html` and `invitation.html` files.
 
 ## Frontend development
 

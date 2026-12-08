@@ -17,7 +17,7 @@ Open <http://localhost:8080>. Vite forwards `/api` requests and WebSocket traffi
 ```sh
 npm run test
 npm run typecheck
-npm run build
+npm run build vueno.example.com
 ```
 
-`npm run build` creates a production bundle with Vite and copies it into `../backend/static`, where the Express backend serves it. Build the frontend before starting the backend in production.
+`npm run build <domain>` creates a production bundle with Vite, writes absolute Open Graph image URLs using the supplied public domain, and copies it into `../backend/static` and `../backend/dist/static`. The Express backend serves the generated files; no domain argument is needed when starting it.
