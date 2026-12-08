@@ -411,6 +411,18 @@ header a.chatToggle {
     right: 5px;
 }
 
+header .language-switch {
+    position: absolute;
+    top: 50%;
+    left: 215px;
+    transform: translateY(-50%);
+    margin: 0;
+    padding: 2px 5px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    line-height: 1.2;
+}
+
 header div#newMessages {
     position: absolute;
     top: 18px;
@@ -563,6 +575,10 @@ svg text {
     body.hover header a.toggleTheme:hover,
     header a.toggleTheme:hover {
         left: 135px;
+    }
+
+    header .language-switch {
+        left: 175px;
     }
 
     .qr-image {

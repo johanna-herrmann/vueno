@@ -2,11 +2,11 @@
   <!-- Backend down - error message -->
               <div v-if="currentView === 'backend-down'" id="view-backend-down">
                   <div>
-                      <img src="/res/svg/backend-down.svg" alt="Verbindung zum Backend nicht verfügbar" />
+                      <img src="/res/svg/backend-down.svg" :alt="t('Verbindung zum Backend nicht verfügbar')" />
                   </div>
                   <div>
-                      Das Backend ist leider derzeit nicht erreichbar.<br>
-                      Bitte versuche es später wieder.
+                      {{ t('Das Backend ist leider derzeit nicht erreichbar.') }}<br>
+                      {{ t('Bitte versuche es später wieder.') }}
                   </div>
               </div>
 </template>

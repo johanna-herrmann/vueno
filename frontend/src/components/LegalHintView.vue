@@ -1,7 +1,7 @@
 <template>
   <!-- legalHint -->
               <div id="legalHint" v-if="currentView === 'start'">
-                  Private project by Johanna Herrmann. Not related to original uno and/or its rights holder Mattel.
+                  {{ t('Privates Projekt von Johanna Herrmann. Nicht mit dem Original UNO oder dessen Rechteinhaber Mattel verbunden.') }}
               </div>
 </template>
 

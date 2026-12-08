@@ -11,13 +11,13 @@
                           </div>
                       </div>
                       <div id="noMessages" v-if="gameState.game.messages.length === 0">
-                          Es hat noch niemand etwas geschrieben.<br>
-                          Du kannst gerne den Anfang machen.
+                          {{ t('Es hat noch niemand etwas geschrieben.') }}<br>
+                          {{ t('Du kannst gerne den Anfang machen.') }}
                       </div>
                   </div>
                   <div id="chatPlaceholder"></div>
                   <div id="chatControls">
-                      <textarea rows="1" v-model="message" placeholder="Nachricht" class="chatContent"></textarea><!--
+                      <textarea rows="1" v-model="message" :placeholder="t('Nachricht')" class="chatContent"></textarea><!--
                       --><button @click="sendMessage()" v-bind:disabled="app.message.trim() === ''" class="chatSendBtn"><span class="far fa-paper-plane"></span></button>
                   </div>
               </div>

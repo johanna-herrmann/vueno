@@ -1,4 +1,5 @@
 import type { PropType } from 'vue'
+import { locale, translate } from '../i18n'
 
 export interface LegacyApp {
   [key: string]: any
@@ -47,7 +48,11 @@ export const appContextMixin = {
   props: { app: { type: Object as PropType<LegacyApp>, required: true } },
   computed: {
     ...computedBridge,
+    language() { return locale.value },
     navigator() { return window.navigator },
   },
-  methods: methodsBridge,
+  methods: {
+    ...methodsBridge,
+    t(key: string, params?: Record<string, string | number>) { return translate(key, params) },
+  },
 }

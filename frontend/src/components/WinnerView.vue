@@ -6,11 +6,11 @@
                           <use v-bind:href="`res/svg/cards.svg#${getCardImage(gameState.game.topCard)}`" />
                       </svg>
                       <div v-if="winner === gameState.myIndex">
-                          Herzlichen Glückwunsch, <nobr>{{getPlayerName(gameState.players[winner].name, winner)}}!</nobr><br>
-                          Du hast gewonnen!
+                          {{ t('Herzlichen Glückwunsch,') }} <nobr>{{getPlayerName(gameState.players[winner].name, winner)}}!</nobr><br>
+                          {{ t('Du hast gewonnen!') }}
                       </div>
                       <div v-if="winner !== gameState.myIndex">
-                          <nobr>{{getPlayerName(gameState.players[winner].name, winner)}}</nobr> hat gewonnen!
+                          <nobr>{{getPlayerName(gameState.players[winner].name, winner)}}</nobr> {{ t('hat gewonnen!') }}
                       </div>
                       <button class="small" @click="winner = -1">OK</button>
                   </div>
