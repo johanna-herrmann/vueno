@@ -421,6 +421,19 @@ header .language-switch {
     border-radius: 5px;
     font-size: 0.8rem;
     line-height: 1.2;
+    background: var(--link-button-bgcolor);
+    border: 1px var(--link-button-bgcolor) solid;
+    color: var(--button-small-color);
+    cursor: pointer;
+}
+body.hover header .language-switch:hover,
+header .language-switch:focus {
+    background: var(--link-button-hover-bgcolor);
+    border-color: var(--link-button-hover-bgcolor);
+}
+header .language-switch:active {
+    background: var(--link-button-active-bgcolor);
+    border-color: var(--link-button-active-bgcolor);
 }
 
 header div#newMessages {
