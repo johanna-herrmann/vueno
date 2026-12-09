@@ -3,8 +3,8 @@
 The famous card game uno as online game (Webapp)
 
 ## Version
-1.0.0 \
-2026, November, 8th
+3.0.0 \
+2026, December, 9th
 
 ## Description
 This is a webapp, powered by Node.js and Vue.js, written in TypeScript.
