@@ -93,9 +93,32 @@
     .rule h3, .action-card h3, .step-card h3 { margin-top: 0; }
     .figure-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
     figure { min-width: 0; margin: 1rem 0; padding: .75rem; border: 1px solid var(--line); border-radius: .8rem; background: #faf9fa; }
+    figure.language-in-header, figure.language-in-corner { position: relative; }
+    figure.language-in-header::after, figure.language-in-corner::after {
+      content: "EN";
+      position: absolute;
+      top: .95rem;
+      left: 45%;
+      padding: .14rem .45rem;
+      border-radius: .55rem;
+      color: #141414;
+      background: var(--blue);
+      font-size: clamp(.65rem, 2vw, .9rem);
+      font-weight: 800;
+      line-height: 1.5;
+      box-shadow: 0 1px 3px #0003;
+    }
+    figure.language-in-corner::after { right: .95rem; left: auto; }
+    #manual-en figure.language-in-header::after, #manual-en figure.language-in-corner::after { content: "DE"; }
     figure img { display: block; width: 100%; max-height: 42rem; object-fit: contain; object-position: top center; }
     figure.screenshot img { width: min(100%, 34rem); margin: 0 auto; }
     figure.strip img { max-height: 13rem; }
+    .token-shot { display: flex; min-height: 3rem; flex-direction: column; align-items: flex-start; justify-content: center; gap: .15rem; overflow: hidden; color: #000; }
+    .token-button { display: inline-flex; align-items: center; gap: .3rem; max-width: 100%; padding: .35rem .55rem; border-radius: .45rem; color: #fff; font-size: clamp(.85rem, 2vw, 1.15rem); white-space: nowrap; }
+    .token-button.enabled { background: #087c0b; }
+    .token-button.disabled { background: #888; }
+    .token-button .smile { display: inline-grid; width: 1.05em; height: 1.05em; place-items: center; border: 1px solid currentColor; border-radius: 50%; font-size: .9em; line-height: 1; }
+    .token-note { font-size: clamp(.55rem, 1.5vw, .72rem); }
     figcaption { margin-top: .55rem; color: #565258; font-size: .92rem; line-height: 1.45; }
     .screenshot-note { color: #625e63; font-size: .9rem; }
     .credits { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .7rem; }
@@ -220,7 +243,7 @@
           <li>Betätige „Jetzt loslegen“.</li>
         </ol>
         <p class="note">Wenn Tokenized-Game-Create aktiviert ist, benötigst du zum Anlegen eines Spiels einen gültigen Token. Siehe <a href="#de-token">Tokenized-Game-Create</a>.</p>
-        <figure class="screenshot"><img src="/manual-assets/create-game.png" alt="vueno-Startseite mit Button zum Erstellen eines Spiels"><figcaption>Startansicht: Spiel erstellen oder auf ein anderes Gerät wechseln.</figcaption></figure>
+        <figure class="screenshot"><img src="/manual-assets/create-game-de.png" alt="vueno-Startseite mit Button zum Erstellen eines Spiels"><figcaption>Startansicht: Spiel erstellen oder auf ein anderes Gerät wechseln.</figcaption></figure>
       </section>
 
       <section class="manual-section" id="de-lobby">
@@ -228,8 +251,8 @@
         <p>In der Lobby kannst du Mitspieler hinzufügen: teile oder kopiere einen Einladungslink, zeige einen QR-Code oder füge einen computergesteuerten Gegner hinzu. Der Name eines Bots ist optional. Du kannst dein Spiel verlassen oder andere Mitspieler entfernen. Vor jeder Runde lassen sich die House Rules anpassen.</p>
         <p>Ein Spiel benötigt mindestens 2 und höchstens 8 Spieler. Menschen, die du aus der Lobby entfernst, werden zunächst zu Bots; diese kannst du danach entfernen.</p>
         <div class="figure-grid">
-          <figure class="screenshot"><img src="/manual-assets/player-lobby.png" alt="Lobby mit drei Spielern, Einladungsoptionen und House Rules"><figcaption>Spielerlobby mit Einladungsoptionen und Einstellmöglichkeiten.</figcaption></figure>
-          <figure class="screenshot"><img src="/manual-assets/invitation-qr.png" alt="Einladungsansicht mit angezeigtem QR-Code"><figcaption>Ein QR-Code zum Beitritt kann direkt in vueno angezeigt werden.</figcaption></figure>
+          <figure class="screenshot"><img src="/manual-assets/player-lobby-de.png" alt="Lobby mit drei Spielern, Einladungsoptionen und House Rules"><figcaption>Spielerlobby mit Einladungsoptionen und Einstellmöglichkeiten.</figcaption></figure>
+          <figure class="screenshot language-in-corner"><img src="/manual-assets/invitation-qr.png" alt="Einladungsansicht mit angezeigtem QR-Code"><figcaption>Ein QR-Code zum Beitritt kann direkt in vueno angezeigt werden.</figcaption></figure>
         </div>
       </section>
 
@@ -240,14 +263,14 @@
           <li>Gib optional einen Namen ein.</li>
           <li>Betätige „Jetzt mitspielen“.</li>
         </ol>
-        <figure class="screenshot"><img src="/manual-assets/join-game.png" alt="Einladungsansicht mit Namensfeld und Jetzt mitspielen Button"><figcaption>Einladung angenommen: Namen eingeben und beitreten.</figcaption></figure>
+        <figure class="screenshot"><img src="/manual-assets/join-game-de.png" alt="Einladungsansicht mit Namensfeld und Jetzt mitspielen Button"><figcaption>Einladung angenommen: Namen eingeben und beitreten.</figcaption></figure>
       </section>
 
       <section class="manual-section" id="de-play">
         <h2>Spiel-Start und -Ende</h2>
         <p>Starte eine Runde mit „Runde starten“. In der laufenden Runde kannst du mit allen menschlichen Spielern gemeinsam eine Runde beenden: Jeder stellt eine Beendigungsanfrage, die er zurücknehmen kann. Wenn alle ihre Anfrage aufrechterhalten, endet die Runde; das Spiel bleibt bestehen.</p>
         <p>Wenn du das Spiel während einer Runde verlässt, wird dein Spieler in einen Bot umgewandelt. Andere Spieler können dich aus der Partie entfernen. Beim Entfernen eines menschlichen Spielers kann dieser die Umwandlung innerhalb von 10 Sekunden abbrechen.</p>
-        <figure class="screenshot"><img src="/manual-assets/start-round.png" alt="Ansicht der Spielerlobby vor dem Start der Runde"><figcaption>Die Runde beginnt über den Button am unteren Rand der Lobby.</figcaption></figure>
+        <figure class="screenshot"><img src="/manual-assets/start-round-de.png" alt="Ansicht der Spielerlobby vor dem Start der Runde"><figcaption>Die Runde beginnt über den Button am unteren Rand der Lobby.</figcaption></figure>
         <figure class="screenshot"><img src="/manual-assets/remove-player.png" alt="Spielerkarte mit X Button zum Entfernen"><figcaption>Spieler können über das X an ihrer Kartenanzeige entfernt werden.</figcaption></figure>
 
         <h2>Spielen</h2>
@@ -271,7 +294,7 @@
         </div>
         <h3>Deine Karten</h3>
         <p>Deine Handkarten stehen unten. Unpassende Karten werden abgedunkelt. Tippe auf eine Karte, um sie zu legen. Der grüne Balken zeigt, dass du am Zug bist; sein Countdown läuft über 3 Sekunden. In dieser Zeit musst du gegebenenfalls „Uno“ sagen.</p>
-        <figure class="screenshot"><img src="/manual-assets/game-view.png" alt="Spielansicht mit Gegnerkarten, Ablagestapel, Uno Button und eigener Hand"><figcaption>Spielansicht mit Tisch und Handkarten. Die Abbildungen zeigen die deutsche Oberfläche; die Bedienelemente sind in der englischen Oberfläche an derselben Stelle.</figcaption></figure>
+        <figure class="screenshot"><img src="/manual-assets/game-view-de.png" alt="Spielansicht mit Gegnerkarten, Ablagestapel, Uno Button und eigener Hand"><figcaption>Spielansicht mit Tisch und Handkarten.</figcaption></figure>
         <h3>Rundenende</h3>
         <p>Wenn ein Spieler seine letzte Karte ablegt, wird die Gewinneransicht angezeigt. Sie zeigt den Gewinner und seine letzte Karte.</p>
       </section>
@@ -285,7 +308,7 @@
           <li>Scanne den QR-Code auf dem Zielgerät oder öffne dort im Browser die kopierte Adresse. Der Wechsel erfolgt automatisch.</li>
         </ol>
         <p class="note">Der Wechsel funktioniert in beide Richtungen. Der QR-Code kann auf jedem der Geräte angezeigt werden.</p>
-        <figure class="screenshot"><img src="/manual-assets/switch-device.png" alt="Dialog zum Wechseln des Spiels auf ein anderes Gerät"><figcaption>QR-Code anzeigen oder einen QR-Code scannen.</figcaption></figure>
+        <figure class="screenshot"><img src="/manual-assets/switch-device-de.png" alt="Dialog zum Wechseln des Spiels auf ein anderes Gerät"><figcaption>QR-Code anzeigen oder einen QR-Code scannen.</figcaption></figure>
       </section>
 
       <section class="manual-section" id="de-chat">
@@ -294,7 +317,7 @@
         <h3>Ansicht wechseln und schreiben</h3>
         <p>Öffne den Chat über das Symbol oben rechts. Ein grüner Punkt zeigt ungelesene Nachrichten an. Über den Zurück-Pfeil kommst du zur vorherigen Ansicht. Zum Schreiben gibst du deine Nachricht in das Feld unten ein und betätigst den Senden-Button.</p>
         <p class="note">Chatnachrichten werden zusammen mit dem Spiel gelöscht, zum Beispiel wenn alle menschlichen Spieler das Spiel verlassen haben.</p>
-        <figure class="screenshot"><img src="/manual-assets/chat.png" alt="Chat mit zwei Nachrichten und Eingabefeld"><figcaption>Der Chat auf einem Smartphone.</figcaption></figure>
+        <figure class="screenshot"><img src="/manual-assets/chat-de.png" alt="Chat mit zwei Nachrichten und Eingabefeld"><figcaption>Der Chat auf einem Smartphone.</figcaption></figure>
       </section>
 
       <section class="manual-section" id="de-settings">
@@ -302,8 +325,8 @@
         <h3>Dark Theme</h3>
         <p>Vueno bietet ein helles und ein dunkles Design. Betätige das Mond- oder Sonnen-Symbol neben dem Logo, um umzuschalten. Die Einstellung wird im Browser gespeichert.</p>
         <div class="figure-grid">
-          <figure class="strip"><img src="/manual-assets/header-light.png" alt="Header im hellen Theme mit Mond-Schalter"><figcaption>Helles Theme: Mond-Symbol schaltet um.</figcaption></figure>
-          <figure class="strip"><img src="/manual-assets/header-dark.png" alt="Header im dunklen Theme mit Sonnen-Schalter"><figcaption>Dunkles Theme: Sonnen-Symbol schaltet um.</figcaption></figure>
+          <figure class="strip language-in-header"><img src="/manual-assets/header-light.png" alt="Header im hellen Theme mit Mond-Schalter"><figcaption>Helles Theme: Mond-Symbol schaltet um.</figcaption></figure>
+          <figure class="strip language-in-header"><img src="/manual-assets/header-dark.png" alt="Header im dunklen Theme mit Sonnen-Schalter"><figcaption>Dunkles Theme: Sonnen-Symbol schaltet um.</figcaption></figure>
         </div>
         <h3 id="de-token">Tokenized-Game-Create</h3>
         <p>Seit Version 3.0 gibt es das optionale Feature <code>tokenized-game-create</code>. Es wird auf dem Backend ein- oder ausgeschaltet. Ist es aktiv, brauchst du einen Token (Berechtigungscode), um selbst ein Spiel anzulegen. Bestehenden Spielen kannst du weiterhin über eine Einladung beitreten.</p>
@@ -317,8 +340,8 @@
         <h4>Warum gibt es diese Beschränkung?</h4>
         <p>Vueno ist ein privates Fun-Projekt auf einem günstigen Server mit begrenzter Kapazität. Tokens begrenzen, wer neue Spiele anlegen kann. Jeder Token kann einzeln vom Server entfernt werden, wenn er geteilt wurde.</p>
         <div class="figure-grid">
-          <figure class="strip"><img src="/manual-assets/token-available.png" alt="Grüner Button zum Erstellen eines Spiels"><figcaption>Token vorhanden oder nicht erforderlich.</figcaption></figure>
-          <figure class="strip"><img src="/manual-assets/token-required.png" alt="Grauer Button zum Erstellen eines Spiels mit Hinweis auf erforderlichen Token"><figcaption>Token erforderlich.</figcaption></figure>
+          <figure class="strip"><div class="token-shot"><span class="token-button enabled"><span class="smile">☺</span> Uno-Spiel erstellen</span></div><figcaption>Token vorhanden oder nicht erforderlich.</figcaption></figure>
+          <figure class="strip"><div class="token-shot"><span class="token-button disabled"><span class="smile">☹</span> Uno-Spiel erstellen</span><span class="token-note">(Berechtigungstoken erforderlich)</span></div><figcaption>Token erforderlich.</figcaption></figure>
         </div>
       </section>
 
@@ -429,7 +452,7 @@
           <li>Press “Start now”.</li>
         </ol>
         <p class="note">If Tokenized-Game-Create is enabled, you need a valid token to create a game. See <a href="#en-token">Tokenized-Game-Create</a>.</p>
-        <figure class="screenshot"><img src="/manual-assets/create-game.png" alt="vueno start page with the create game button"><figcaption>Start view: create a game or move an existing game to another device.</figcaption></figure>
+          <figure class="screenshot"><img src="/manual-assets/create-game-en.png" alt="vueno start page in English with the create game button"><figcaption>Start view: create a game or move an existing game to another device.</figcaption></figure>
       </section>
 
       <section class="manual-section" id="en-lobby">
@@ -437,8 +460,8 @@
         <p>In the lobby, invite people by sharing or copying a link, showing a QR code, or adding a computer-controlled opponent. A bot's name is optional. You can leave your game or remove other players. House rules can be adjusted before each round.</p>
         <p>A game needs at least 2 and no more than 8 players. When you remove a human player from the lobby, they first become a bot, which you can then remove.</p>
         <div class="figure-grid">
-          <figure class="screenshot"><img src="/manual-assets/player-lobby.png" alt="game lobby with players, invitation options, and house rules"><figcaption>Lobby with invitation options and game settings.</figcaption></figure>
-          <figure class="screenshot"><img src="/manual-assets/invitation-qr.png" alt="invitation view with a QR code"><figcaption>Show an invitation QR code directly in vueno.</figcaption></figure>
+          <figure class="screenshot"><img src="/manual-assets/player-lobby-en.png" alt="game lobby with players, invitation options, and house rules"><figcaption>Lobby with invitation options and game settings.</figcaption></figure>
+          <figure class="screenshot language-in-corner"><img src="/manual-assets/invitation-qr-en.png" alt="invitation view with a QR code"><figcaption>Show an invitation QR code directly in vueno.</figcaption></figure>
         </div>
       </section>
 
@@ -449,14 +472,14 @@
           <li>You may enter a name.</li>
           <li>Press “Join now”.</li>
         </ol>
-        <figure class="screenshot"><img src="/manual-assets/join-game.png" alt="invitation view with a name field and join button"><figcaption>Accept an invitation by entering a name and joining.</figcaption></figure>
+        <figure class="screenshot"><img src="/manual-assets/join-game-en.png" alt="English invitation view with a name field and join button"><figcaption>Accept an invitation by entering a name and joining.</figcaption></figure>
       </section>
 
       <section class="manual-section" id="en-play">
         <h2>Starting and ending a round</h2>
         <p>Press “Start round” to begin. During a round, all human players can agree to end it. Each player requests the end and can withdraw their request. The round ends when everyone keeps their request active; the game itself remains available.</p>
         <p>If you leave during a round, your player becomes a bot. Other players can remove you from the game. A human player has 10 seconds to cancel the request to become a bot.</p>
-        <figure class="screenshot"><img src="/manual-assets/start-round.png" alt="game lobby before a round starts"><figcaption>Start the round using the button at the bottom of the lobby.</figcaption></figure>
+        <figure class="screenshot"><img src="/manual-assets/start-round-en.png" alt="English game lobby before a round starts"><figcaption>Start the round using the button at the bottom of the lobby.</figcaption></figure>
         <figure class="screenshot"><img src="/manual-assets/remove-player.png" alt="player card with an X button for removal"><figcaption>Remove a player using the X on their card count.</figcaption></figure>
         <h2>Playing</h2>
         <h3>Player overview</h3>
@@ -479,7 +502,7 @@
         </div>
         <h3>Your cards</h3>
         <p>Your cards are shown along the bottom. Unplayable cards are dimmed. Tap a card to play it. The green bar means it is your turn; its countdown lasts 3 seconds. If needed, call UNO before it runs out.</p>
-        <figure class="screenshot"><img src="/manual-assets/game-view.png" alt="game view showing opponent cards, discard pile, UNO button, and your hand"><figcaption>Game view with the table and your hand. Screenshots show the German interface; controls are in the same places in the English interface.</figcaption></figure>
+        <figure class="screenshot"><img src="/manual-assets/game-view-en.png" alt="English game view showing opponent cards, discard pile, UNO button, and your hand"><figcaption>Game view with the table and your hand.</figcaption></figure>
         <h3>Round end</h3>
         <p>When a player has played their last card, the winner view shows who won and which card ended the round.</p>
       </section>
@@ -493,7 +516,7 @@
           <li>Scan the QR code on the target device or open the copied address in its browser. The switch happens automatically.</li>
         </ol>
         <p class="note">You can switch in either direction. The QR code can be shown on either device.</p>
-        <figure class="screenshot"><img src="/manual-assets/switch-device.png" alt="dialog for moving a game to another device"><figcaption>Show a QR code or scan one.</figcaption></figure>
+        <figure class="screenshot"><img src="/manual-assets/switch-device-en.png" alt="English dialog for moving a game to another device"><figcaption>Show a QR code or scan one.</figcaption></figure>
       </section>
 
       <section class="manual-section" id="en-chat">
@@ -502,7 +525,7 @@
         <h3>Open the chat and send a message</h3>
         <p>Open the chat using the icon at the top right. A green dot indicates unread messages. Use the back arrow to return to the previous view. Type in the field at the bottom and press the send button.</p>
         <p class="note">Chat messages are deleted along with the game, for example when all human players have left.</p>
-        <figure class="screenshot"><img src="/manual-assets/chat.png" alt="chat with two messages and a message field"><figcaption>The chat on a phone.</figcaption></figure>
+        <figure class="screenshot"><img src="/manual-assets/chat-en.png" alt="chat with English messages and a message field"><figcaption>The chat on a phone.</figcaption></figure>
       </section>
 
       <section class="manual-section" id="en-settings">
@@ -525,8 +548,8 @@
         <h4>Why is there a restriction?</h4>
         <p>Vueno is a private fun project running on a low-cost server with limited capacity. Tokens limit who can create games. Each token can be removed from the server if it is shared.</p>
         <div class="figure-grid">
-          <figure class="strip"><img src="/manual-assets/token-available.png" alt="green create game button"><figcaption>Token available or not required.</figcaption></figure>
-          <figure class="strip"><img src="/manual-assets/token-required.png" alt="gray create game button with token required message"><figcaption>Token required.</figcaption></figure>
+          <figure class="strip"><div class="token-shot"><span class="token-button enabled"><span class="smile">☺</span> Create UNO game</span></div><figcaption>Token available or not required.</figcaption></figure>
+          <figure class="strip"><div class="token-shot"><span class="token-button disabled"><span class="smile">☹</span> Create UNO game</span><span class="token-note">(Authorization token required)</span></div><figcaption>Token required.</figcaption></figure>
         </div>
       </section>
 
