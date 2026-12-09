@@ -1,6 +1,6 @@
 {
   "name": "vueno",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "description": "The famous card game uno as online game (Webapp).",
   "scripts": {
     "test": "cd backend && npm run test && cd ../frontend && npm run test",

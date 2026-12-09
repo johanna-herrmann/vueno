@@ -160,7 +160,7 @@
     <article class="language-panel" id="manual-de" role="tabpanel" aria-labelledby="tab-de" lang="de" data-panel="de">
       <div class="hero">
         <div><h1>Spielanleitung</h1><p>vueno – UNO online mit Freunden oder allein spielen</p></div>
-        <div class="version">Version 3.0<br>9. Dezember 2026</div>
+        <div class="version">Version 3.0.0<br>9. Dezember 2026</div>
       </div>
 
       <nav class="contents" aria-label="Inhalt">
@@ -176,11 +176,12 @@
 
       <section class="manual-section" id="de-news">
         <h2>Neuigkeiten</h2>
-        <h3>Änderungen von Version 2.0 auf Version 3.0</h3>
+        <h3>Änderungen von Version 2.0 auf Version 3.0.0</h3>
         <ul>
           <li>Die Codebase wurde von Java und Spring Boot auf ein Node.js-/TypeScript-Backend mit Express und ein Vue-3-/TypeScript-Frontend umgestellt.</li>
           <li>Der Name wurde von JavaUno zu vueno geändert.</li>
           <li>Die House Rules <strong>+2/+4 stapeln</strong>, <strong>7-0-Regel</strong> und <strong>Aktionskarte zum Start</strong> lassen sich je Spiel in der Lobby ein- oder ausschalten.</li>
+          <li>Die Versionierung wurde auf Semantic Versioning umgestellt; die aktuelle Version ist 3.0.0.</li>
         </ul>
         <h3>Änderungen von Version 1.0 auf Version 2.0</h3>
         <ul>
@@ -195,8 +196,8 @@
           <li>Die Gewinneransicht zeigt die zuletzt gelegte Karte.</li>
           <li>Der Chat ermöglicht Nachrichten direkt auf der vueno-Webseite; Einladungslinks können nativ geteilt werden.</li>
           <li>Das Design erhielt neue Karten, animierte Aktionen, abgedunkelte unpassende Karten, Symbole in Buttons und ein Dark Theme. Dazu kamen kleinere Fehlerbehebungen und Designanpassungen.</li>
+          <li>Das optionale Feature Tokenized-Game-Create wurde hinzugefügt.</li>
         </ul>
-        <p>Seit Version 3.0 gibt es außerdem das optionale Feature <a href="#de-token">Tokenized-Game-Create</a>.</p>
       </section>
 
       <section class="manual-section" id="de-rules">
@@ -328,7 +329,7 @@
           <figure class="strip language-in-header"><img src="/manual-assets/header-dark.png" alt="Header im dunklen Theme mit Sonnen-Schalter"><span class="screenshot-language-switcher" aria-hidden="true">EN</span><figcaption>Dunkles Theme: Sonnen-Symbol schaltet um.</figcaption></figure>
         </div>
         <h3 id="de-token">Tokenized-Game-Create</h3>
-        <p>Seit Version 3.0 gibt es das optionale Feature <code>tokenized-game-create</code>. Es wird auf dem Backend ein- oder ausgeschaltet. Ist es aktiv, brauchst du einen Token (Berechtigungscode), um selbst ein Spiel anzulegen. Bestehenden Spielen kannst du weiterhin über eine Einladung beitreten.</p>
+        <p>Seit Version 2.0 gibt es das optionale Feature <code>tokenized-game-create</code>. Es wird auf dem Backend ein- oder ausgeschaltet. Ist es aktiv, brauchst du einen Token (Berechtigungscode), um selbst ein Spiel anzulegen. Bestehenden Spielen kannst du weiterhin über eine Einladung beitreten.</p>
         <h4>Woher bekomme ich einen Token?</h4>
         <p>Wenn du berechtigt bist, erhältst du möglicherweise einen Link per WhatsApp. Beim Öffnen wird der Token im Browser gespeichert.</p>
         <h4>Ich habe keinen Token. Was bedeutet das?</h4>
@@ -363,13 +364,13 @@
         </div>
         <p class="screenshot-note">* Kollegen aus der Umschulung zur Fachinformatikerin. Sie waren an der früheren Desktop-Version beteiligt, nicht an der aktuellen Webapp.</p>
       </section>
-      <footer>vueno · Spielanleitung · Version 3.0</footer>
+      <footer>vueno · Spielanleitung · Version 3.0.0</footer>
     </article>
 
     <article class="language-panel" id="manual-en" role="tabpanel" aria-labelledby="tab-en" lang="en" data-panel="en" hidden>
       <div class="hero">
         <div><h1>Game guide</h1><p>vueno – play UNO online with friends or on your own</p></div>
-        <div class="version">Version 3.0<br>9 December 2026</div>
+        <div class="version">Version 3.0.0<br>9 December 2026</div>
       </div>
 
       <nav class="contents" aria-label="Contents">
@@ -385,11 +386,12 @@
 
       <section class="manual-section" id="en-news">
         <h2>What's new</h2>
-        <h3>Changes from version 2.0 to 3.0</h3>
+        <h3>Changes from version 2.0 to 3.0.0</h3>
         <ul>
           <li>The codebase moved from Java and Spring Boot to a Node.js/TypeScript backend with Express and a Vue 3/TypeScript frontend.</li>
           <li>The name changed from JavaUno to vueno.</li>
           <li>The <strong>+2/+4 stacking</strong>, <strong>7-0 rule</strong>, and <strong>action card to start</strong> house rules can be enabled or disabled for each game in its lobby.</li>
+          <li>Versioning changed to Semantic Versioning; the current version is 3.0.0.</li>
         </ul>
         <h3>Changes from version 1.0 to 2.0</h3>
         <ul>
@@ -404,8 +406,8 @@
           <li>The winner view now shows the last card played.</li>
           <li>The built-in chat lets players message each other on vueno; invitation links can be shared natively.</li>
           <li>The design gained new cards, animated actions, dimmed unplayable cards, button icons, and a dark theme, along with smaller bug fixes and design updates.</li>
+          <li>The optional Tokenized-Game-Create feature was added.</li>
         </ul>
-        <p>Version 3.0 also adds the optional <a href="#en-token">Tokenized-Game-Create</a> feature.</p>
       </section>
 
       <section class="manual-section" id="en-rules">
@@ -536,7 +538,7 @@
           <figure class="strip language-in-header"><img src="/manual-assets/header-dark.png" alt="header in the dark theme with a sun button"><span class="screenshot-language-switcher" aria-hidden="true">DE</span><figcaption>Dark theme: press the sun icon to switch.</figcaption></figure>
         </div>
         <h3 id="en-token">Tokenized-Game-Create</h3>
-        <p>Since version 3.0, vueno has an optional feature called <code>tokenized-game-create</code>. It is enabled or disabled on the backend. When enabled, you need an authorization token to create a game. You can still join existing games through invitations.</p>
+        <p>Since version 2.0, vueno has an optional feature called <code>tokenized-game-create</code>. It is enabled or disabled on the backend. When enabled, you need an authorization token to create a game. You can still join existing games through invitations.</p>
         <h4>How do I get a token?</h4>
         <p>If you are authorized, you may receive a link through WhatsApp. Opening it saves the token in your browser.</p>
         <h4>I don't have a token. What does that mean?</h4>
@@ -571,7 +573,7 @@
         </div>
         <p class="screenshot-note">* Colleagues from vocational retraining as IT specialists. They contributed to the earlier desktop version, not the current web app.</p>
       </section>
-      <footer>vueno · Game guide · Version 3.0</footer>
+      <footer>vueno · Game guide · Version 3.0.0</footer>
     </article>
   </main>
 
