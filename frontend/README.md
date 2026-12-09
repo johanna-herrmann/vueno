@@ -2,6 +2,8 @@
 
 Vue 3, TypeScript and Vite project. The Vue views are split into single-file components under `src/components`; the former global scripts are now bundled by Vite from `src/legacy/runtime.ts`; QR scanning is a TypeScript module in `src/legacy/qrScanner.ts`. The runtime keeps the existing shared game state intact while it is split into fully typed modules. Third-party browser libraries remain under `public/vendor`.
 
+The interface supports German and English. The language switch is in the header, and the selection is saved in the browser.
+
 ## Development
 
 ```sh

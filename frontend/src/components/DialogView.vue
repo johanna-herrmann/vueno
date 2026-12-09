@@ -8,10 +8,10 @@
                       <div v-if="dialog.confirm">
                           <button type="button" class="small" @click="dialog.confirmCallback">OK</button>
                           &emsp;
-                          <button type="button" class="small" @click="dialog=null"><span class="fas fa-ban"></span> Abbrechen</button>
+                          <button type="button" class="small" @click="dialog=null"><span class="fas fa-ban"></span> {{ t('Abbrechen') }}</button>
                       </div>
                       <div v-if="dialog.timedCancel">
-                          <button type="button" class="small" @click="dialog.cancelCallback"><span class="fas fa-ban"></span> ({{dialog.secondsLeft}}) Abbrechen</button>
+                          <button type="button" class="small" @click="dialog.cancelCallback"><span class="fas fa-ban"></span> ({{dialog.secondsLeft}}) {{ t('Abbrechen') }}</button>
                       </div>
   
                   </div>

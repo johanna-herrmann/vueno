@@ -1,13 +1,13 @@
 <template>
   <section v-if="gameState?.game?.gameLifecycle === 'SET_PLAYERS'" class="house-rules">
-    <h3>House Rules</h3>
+    <h3>{{ t('Hausregeln') }}</h3>
     <label v-for="rule in rules" :key="rule.key" class="house-rule">
       <input
         type="checkbox"
         :checked="Boolean(gameState.game.houseRules?.[rule.key])"
         @change="toggle(rule.key, $event)"
       >
-      <span><strong>{{ rule.label }}</strong><small>{{ rule.description }}</small></span>
+      <span><strong>{{ t(rule.label) }}</strong><small>{{ t(rule.description) }}</small></span>
     </label>
   </section>
 </template>
@@ -15,12 +15,14 @@
 <script lang="ts">
 import type { PropType } from 'vue'
 import type { LegacyApp } from './appContext'
+import { appContextMixin } from './appContext'
 
 type RuleKey = 'mixedDrawStacking' | 'sevenZero' | 'actionStartingCard'
 
 export default {
   name: 'HouseRulesPanel',
   props: { app: { type: Object as PropType<LegacyApp>, required: true } },
+  mixins: [appContextMixin],
   data() {
     return {
       rules: [

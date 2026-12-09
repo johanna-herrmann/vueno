@@ -69,7 +69,7 @@
                           </div>
                       </div>
                       <div id="hand-swap-selection" v-if="gameState.game.turnState === 'SELECT_PLAYER_TO_SWAP' && isMyTurn()">
-                          <p>Wähle einen Spieler, mit dem du deine Hand tauschen möchtest:</p>
+                          <p>{{ t('Wähle einen Spieler, mit dem du deine Hand tauschen möchtest:') }}</p>
                           <template v-for="(player, index) in gameState.players" :key="player.publicUuid">
                               <button v-if="index !== gameState.myIndex" class="small" @click="swapHandsWith(index)">
                                   {{ getPlayerName(player.name, index) }}
@@ -100,14 +100,14 @@
                       </transition-group>
                   </div>
                   <div class="putDrawn-buttons" v-if="isMyTurn() && gameState.game.turnState === 'PUT_DRAWN'">
-                      <button class="small" @click="putDrawn()"><span class="fas fa-arrow-up"></span> Gezogene Karte legen</button><br><br>
-                      <button class="small" @click="keep()"><span class="fas fa-arrow-right"></span> Weiter ohne zu legen</button>
+                      <button class="small" @click="putDrawn()"><span class="fas fa-arrow-up"></span> {{ t('Gezogene Karte legen') }}</button><br><br>
+                      <button class="small" @click="keep()"><span class="fas fa-arrow-right"></span> {{ t('Weiter ohne zu legen') }}</button>
                   </div>
                   <div id="bottomButtons">
-                      <button class="small bottomButton switch" @click="prepareSwitchDevice()" id="in-game-switch-device"><span class="fas fa-exchange-alt"></span> Gerät wechseln</button>
-                      <button v-if="!stopPartyRequested" class="small bottomButton stopParty" type="button" @click="confirmRequestStopParty()" id="stop-party"><span class="fas fa-stop"></span> Runde beenden</button>
-                      <button v-if="stopPartyRequested" class="small bottomButton stopParty red" type="button" @click="revokeRequestStopParty()" id="revoke-stop-party"><span class="fas fa-ban"></span> Abbrechen</button>
-                      <button class="small bottomButton leave" type="button" @click="confirmLeaveRunningGame()" id="leave-running-game"><span class="fas fa-times"></span> Spiel verlassen</button>
+                      <button class="small bottomButton switch" @click="prepareSwitchDevice()" id="in-game-switch-device"><span class="fas fa-exchange-alt"></span> {{ t('Gerät wechseln') }}</button>
+                      <button v-if="!stopPartyRequested" class="small bottomButton stopParty" type="button" @click="confirmRequestStopParty()" id="stop-party"><span class="fas fa-stop"></span> {{ t('Runde beenden') }}</button>
+                      <button v-if="stopPartyRequested" class="small bottomButton stopParty red" type="button" @click="revokeRequestStopParty()" id="revoke-stop-party"><span class="fas fa-ban"></span> {{ t('Abbrechen') }}</button>
+                      <button class="small bottomButton leave" type="button" @click="confirmLeaveRunningGame()" id="leave-running-game"><span class="fas fa-times"></span> {{ t('Spiel verlassen') }}</button>
                   </div>
               </div>
 </template>

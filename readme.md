@@ -12,8 +12,7 @@ This is a webapp, powered by Node.js and Vue.js, written in TypeScript.
 ## Documentation
 
 ### Manual
-* `/manual.docx` or
-* `/manual.pdf`
+* `/manual.html` (German and English; switch languages using the tabs)
     
 ## How to run
 * Pre-requisite: NodeJS

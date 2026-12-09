@@ -1,5 +1,6 @@
 // @ts-nocheck -- compatibility runtime; its cross-script state is being typed at the module boundary.
 import { isValidToken } from '../utils/token'
+import { translate as t } from '../i18n'
 
 let app: any = null
 
@@ -720,11 +721,10 @@ function handleRequestError(response) {
             localStorage.removeItem('token');
             app.btnCreateGameDisabled = false;
             app.tokenLockedGameCreate = true;
-            showErrorDialog('Fehler: Ungültiger Token');
+            showErrorDialog(t('Fehler: Ungültiger Token'));
         }
         if(response.data.message === fileReadErrorMessage){
-            showErrorDialog('Fehler: Token konnte nicht validiert werden, wegen eines Datei-Lesefehlers im Backend. ' +
-                'Versuche es später erneut und/oder teile mir diesen Fehler mit.');
+            showErrorDialog(t('Fehler: Token konnte nicht validiert werden, wegen eines Datei-Lesefehlers im Backend. Versuche es später erneut und/oder teile mir diesen Fehler mit.'));
         }
     } else {
         console.error("Request-Error: responseObject: " + JSON.stringify(response));
@@ -778,7 +778,7 @@ function setGameState(data){
         setTimeout(startCountdownAnimation, 200);
     }
     if(isMyTurn() && app.gameState.game.turnState === 'DRAW_PENALTIES' && app.gameState.players[app.gameState.game.currentPlayerIndex].drawPenalties === 2){
-        showToast(app.gameState.ownCards.length > 1 ? 'Du hast zu früh „Uno“ gesagt.' : 'Du hast vergessen „Uno“ zu sagen.');
+        showToast(app.gameState.ownCards.length > 1 ? t('Du hast zu früh „Uno“ gesagt.') : t('Du hast vergessen „Uno“ zu sagen.'));
     }
     app.gameLoadedWithPlayer = true;
 }
@@ -897,8 +897,7 @@ function setRequestStopParty(){
 }
 
 function confirmRequestStopParty(){
-    showConfirmationDialog('Bist du sicher, dass das laufende Spiel beendet werden soll? ' +
-        'Die anderen müssen diesen Wunsch ebenfalls äußern.', requestStopParty, null);
+    showConfirmationDialog(t('Bist du sicher, dass das laufende Spiel beendet werden soll? Die anderen müssen diesen Wunsch ebenfalls äußern.'), requestStopParty, null);
 }
 
 function requestStopParty(){
@@ -1070,7 +1069,7 @@ function switchOut(urlParams){
     let playerUuid = localStorage.getItem('playerUuid');
     if((gameUuid != null && gameUuid !== '') || (playerUuid != null && playerUuid !== '')){
         app.refreshPageOnDialogClose = true;
-        showErrorDialog('Hier ist bereits ein Spiel. Wechsel kann nicht erfolgen.');
+        showErrorDialog(t('Hier ist bereits ein Spiel. Wechsel kann nicht erfolgen.'));
         return false;
     }
     gameUuid = urlParams.get('gameUuid');
@@ -1114,7 +1113,7 @@ function switchIn(urlParams){
         return true;
     } else {
         app.refreshPageOnDialogClose = true;
-        showErrorDialog('Hier ist kein Spiel. Wechsel kann nicht erfolgen.');
+        showErrorDialog(t('Hier ist kein Spiel. Wechsel kann nicht erfolgen.'));
         return false;
     }
 }
@@ -1158,7 +1157,7 @@ function copySwitchLink(){
     copy(url);
     app.currentView = app.previousView;
     app.previousView = '';
-    showInformationDialog('Link wurde kopiert. Rufe die Adresse nun auf dem Ziel-Gerät im Ziel-Browser auf.');
+    showInformationDialog(t('Link wurde kopiert. Rufe die Adresse nun auf dem Ziel-Gerät im Ziel-Browser auf.'));
 }
 
 function generateUUID() {
@@ -1252,7 +1251,7 @@ function getMessageDirection(playerPublicUuid){
 
 function getSenderName(playerPublicUuid){
     const myPublicUuid = app.gameState.players[app.gameState.myIndex].publicUuid;
-    return (playerPublicUuid === myPublicUuid) ? 'Du' : getPlayerNameByPublicUuid(playerPublicUuid);
+    return (playerPublicUuid === myPublicUuid) ? t('Du') : getPlayerNameByPublicUuid(playerPublicUuid);
 }
 
 function getPlayerNameByPublicUuid(publicUuid) {
@@ -1264,7 +1263,7 @@ function getPlayerNameByPublicUuid(publicUuid) {
             return getPlayerName(name, i);
         }
     }
-    return "[Entfernter Spieler]";
+    return t('[Entfernter Spieler]');
 }
 
 function getMessageClock(time){
@@ -1286,7 +1285,7 @@ function handlePushActionChatMessage(message){
     app.gameState.game.messages.push(messageData);
     if(app.gameState.players[app.gameState.myIndex].publicUuid !== playerPublicUuid){
         const name = getPlayerNameByPublicUuid(playerPublicUuid);
-        showToast(`${name} schreibt: ${content}`);
+        showToast(t('{name} schreibt: {content}', { name, content }));
     }
     if(app.currentView === 'chat'){
         setReadMessages();
@@ -1370,8 +1369,8 @@ function leaveGame(){
 }
 
 function getPlayerName(name, index) {
-    const indexedPlayerName = 'Spieler ' + (index+1) + '';
-    if(name.trim() === '' || new RegExp('^Spieler\\s+\\d+').test(name.trim())){
+    const indexedPlayerName = t('Spieler {number}', { number: index + 1 });
+    if(name.trim() === '' || /^(Spieler|Player)\s+\d+$/.test(name.trim())){
         return indexedPlayerName;
     }
     return name.trim().replace(/(<.*?>|&.*?;)/g, '');
@@ -1385,12 +1384,12 @@ function sanitizePlayerName(name){
 function copyLink(){
     const url = app.protocol+'://' + app.hostname + '/invitation.html#game:' + app.gameUuid;
     copy(url);
-    showToast('Erfolgreich kopiert!');
+    showToast(t('Erfolgreich kopiert!'));
 }
 
 function shareLink(){
     let url = app.protocol+'://' + app.hostname + '/invitation.html#game:' + app.gameUuid;
-    let title = 'vueno - Einladung zum mitspielen';
+    let title = t('vueno - Einladung zum mitspielen');
     if (navigator.share) {
         navigator.share({
             title: title,
@@ -1401,7 +1400,7 @@ function shareLink(){
         })
             .catch(console.error);
     } else {
-        showToast('Teilen fehlgeschlagen. Kein Smartphone?');
+        showToast(t('Teilen fehlgeschlagen. Kein Smartphone?'));
     }
 }
 
@@ -1411,8 +1410,7 @@ function showInvitationQrCode(){
 }
 
 function confirmLeaveRunningGame(){
-    showConfirmationDialog('Bist du sicher, dass du während des laufenden Spiels den Spielspaß beenden möchtest? ' +
-        'Du wirst dadurch in einen Bot umgewandelt.', leaveRunningGame, null)
+    showConfirmationDialog(t('Bist du sicher, dass du während des laufenden Spiels den Spielspaß beenden möchtest? Du wirst dadurch in einen Bot umgewandelt.'), leaveRunningGame, null)
 }
 
 function leaveRunningGame(){
@@ -1423,7 +1421,7 @@ function leaveRunningGame(){
 
 function confirmRequestBotifyPlayer(player){
     app.playerToBotify = player;
-    showConfirmationDialog('Bist du sicher, dass du diesen Spieler entfernen möchtest?', requestBotifyPlayer, null);
+    showConfirmationDialog(t('Bist du sicher, dass du diesen Spieler entfernen möchtest?'), requestBotifyPlayer, null);
 }
 
 function requestBotifyPlayer(){
@@ -1433,7 +1431,7 @@ function requestBotifyPlayer(){
 }
 
 function setRequestBotifyPlayer(){
-    showInformationDialog('Der Spieler wird zum Bot, wenn er dies nicht innerhalb 10 Sekunden abbricht. Danach kannst du den Spieler (Bot) entfernen.');
+    showInformationDialog(t('Der Spieler wird zum Bot, wenn er dies nicht innerhalb 10 Sekunden abbricht. Danach kannst du den Spieler (Bot) entfernen.'));
     app.botifyPlayerPending = true;
 }
 
@@ -1445,7 +1443,7 @@ function cancelBotify(){
 }
 
 function setCancelBotifyPlayer(){
-    showInformationDialog(`Der Prozess wurde efolgreich abgebrochen.${isMyTurn()? ' Bitte mache nun deinen Spielzug.' : ''}`);
+    showInformationDialog(t('Der Prozess wurde efolgreich abgebrochen.') + (isMyTurn() ? ` ${t('Bitte mache nun deinen Spielzug.')}` : ''));
 }
 
 function getPlayerClasses(player){
@@ -1987,7 +1985,7 @@ const doPushActionStartedGame = function(message){
     app.timeLeftPercent = 100;
     app.winner = -1;
     showTurnToast(app.gameState.game.currentPlayerIndex);
-    showToast('Es geht los');
+    showToast(t('Es geht los'));
     updateView();
 };
 
@@ -1998,7 +1996,7 @@ const doPushActionAddedPlayer = function(message){
         if(isNotMe(index)){
             let name = message.body.replace(/^added-player:\d:(.*)$/, '$1');
             name = getPlayerName(name, index);
-            showToast(name + ' macht mit');
+            showToast(t('{name} macht mit', { name }));
         }
     }
     updateView();
@@ -2010,8 +2008,8 @@ const  doPushActionRemovedPlayer = function(message){
         const index = parseInt(message.body.replace(/removed-player:/, ''));
         if(isNotMe(index)){
             let name = app.gameState.players[index].name;
-            name = getPlayerName(name, index).replace(/^Spieler\s+(\d+)$/, 'Der ehemalige Spieler $1');
-            showToast(name + ' ist gegangen oder wurde entfernt');
+            name = name.trim() ? getPlayerName(name, index) : t('Der ehemalige Spieler {number}', { number: index + 1 });
+            showToast(t('{name} ist gegangen oder wurde entfernt', { name }));
         }
         if(isNotMe(index)){
             app.gameState.players.splice(index, 1);
@@ -2028,10 +2026,10 @@ const doPushActionBotifiedPlayer = function(message){
         reset();
     } else {
         let name = app.gameState.players[index].name;
-        name = name !== '' ? name : `Spieler ${index+1}`;
+        name = name !== '' ? name : t('Spieler {number}', { number: index + 1 });
         app.gameState.players[index].bot = true;
         app.gameState.players[index].botifyPending = false;
-        showInformationDialog(`${name} hat das Spiel verlassen und wurde zu einem Bot.`);
+        showInformationDialog(t('{name} hat das Spiel verlassen und wurde zu einem Bot.', { name }));
     }
 };
 
@@ -2095,7 +2093,7 @@ const doPushActionSaidUno = function(message){
         if(cardCount === 1){
             showLargeToast('Uno');
         } else {
-            showToast('Uno (Lüge)');
+            showToast(t('Uno (Lüge)'));
         }
         app.gameState.players[index].unoSaid = true;
     }
@@ -2127,7 +2125,7 @@ const  doPushActionFinishedGame = function(message) {
 };
 
 const  doPushActionEnd = function() {
-    showToast('Spiel beendet. Danke für\'s Spielen');
+    showToast(t("Spiel beendet. Danke für's Spielen"));
     reset();
 };
 
@@ -2145,7 +2143,7 @@ const doPushActionRequestStopParty = function(message){
     let name = app.gameState.players[index].name;
     name = getPlayerName(name, index);
     if(isNotMe(index)){
-        showToast(`${name} hat angefragt, diese Runde zu beenden.`);
+        showToast(t('{name} hat angefragt, diese Runde zu beenden.', { name }));
     }
 };
 
@@ -2155,7 +2153,7 @@ const doPushActionRevokeRequestStopParty = function(message){
     let name = app.gameState.players[index].name;
     name = getPlayerName(name, index);
     if(isNotMe(index)) {
-        showToast(`${name} hat die Anfrage zurück genommen, diese Runde zu beenden.`);
+        showToast(t('{name} hat die Anfrage zurück genommen, diese Runde zu beenden.', { name }));
     }
 };
 
@@ -2178,8 +2176,7 @@ const doPushActionStopParty = function(message){
 const doPushActionRequestBotifyPlayer = function (message){
     const uuid = message.body.replace(/request-botify-player:/, '');
     if(app.playerUuid === uuid){
-        showTimedCancelDialog(`Jemand möchte dich aus dem Spiel entfernen. 
-        Ist das für dich ok? Du hast 10 Sekunden Zeit, diesen Vorgang abzubrechen.`, cancelBotify, 10);
+        showTimedCancelDialog(t('Jemand möchte dich aus dem Spiel entfernen. Ist das für dich ok? Du hast 10 Sekunden Zeit, diesen Vorgang abzubrechen.'), cancelBotify, 10);
     }
     updateView();
 };
@@ -2190,7 +2187,7 @@ const doPushActionCancelBotifyPlayer = function (message){
     if(pendingUuid === uuid){
         app.botifyPlayerPending = false;
         app.playerToBotify = null;
-        showInformationDialog('Der Spieler hat den Prozess abgebrochen.');
+        showInformationDialog(t('Der Spieler hat den Prozess abgebrochen.'));
     }
     updateView();
 };
@@ -2207,9 +2204,9 @@ function showTurnToast(index){
     let name = app.gameState.players[index].name;
     name = getPlayerName(name, index);
     if(isMyTurn()){
-        showToast('Du bist dran, ' + name);
+        showToast(t('Du bist dran, {name}', { name }));
     } else {
-        showToast(name + ' ist dran');
+        showToast(t('{name} ist dran', { name }));
     }
 }
 
