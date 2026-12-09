@@ -1,6 +1,6 @@
 {
   "name": "vueno-backend",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "private": true,
   "description": "TypeScript and Express backend for Vueno",
   "scripts": {
